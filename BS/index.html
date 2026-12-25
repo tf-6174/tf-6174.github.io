@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ベルウィックサーガ 成長シミュレータ</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+/* ===== 色・幅（ここを変えれば全体に反映される） ===== */
+:root {
+  --color-bg: #1e1f22;
+  --color-panel: #2b2d31;
+  --color-panel-border: #3a3d44;
+  --color-input-border: #4a4d55;
+  --color-button: #383a40;
+  --color-button-hover: #44474e;
+  --color-text: #e6e6e6;
+  --color-text-sub: #9aa0a6;
+  --color-accent: #4c9aff;
+  --color-value-max: #4c9aff;
+  --color-value-expected: #f2f2f2;
+  --color-value-min: #ff6b6b;
+  --content-width: 1050px;
+  color-scheme: dark;
+}
+
+/* ===== 全体 ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-weight: 500;
+}
+
+button { font: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+header, main, footer { max-width: var(--content-width); }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.version, footer {
+  font-size: 15px;
+  color: var(--color-text-sub);
+}
+
+footer { margin-top: 12px; }
+footer p { margin: 0; }
+
+.panel {
+  padding: 16px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 8px;
+}
+
+/* ===== 設定パネル ===== */
+.settings {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.character-icon {
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.settings-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.field-label {
+  width: 104px;
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+
+/* キャラのプルダウン（開いた時の位置を決めるため、標準の select は使わない） */
+.dropdown {
+  position: relative;
+  width: 300px;
+  min-width: 0;
+}
+
+#character {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 22px;
+  color: var(--color-accent);
+  background: var(--color-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#character:hover { border-color: var(--color-text-sub); }
+
+#character::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border: solid var(--color-text-sub);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+#character-list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  max-height: min(400px, var(--space)); /* --space は、開いた時に空いている高さ */
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* 一覧の端まで動かした時に、後ろの画面が動くのを防ぐ */
+  list-style: none;
+  background: var(--color-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+#character-list.above { top: auto; bottom: calc(100% + 4px); }
+
+#character-list li {
+  padding: 0 12px;
+  font-size: 18px;
+  line-height: 40px;
+  cursor: pointer;
+}
+
+#character-list li.active { background: var(--color-button-hover); }
+#character-list li[aria-selected="true"] { color: var(--color-accent); }
+
+.level-caption {
+  width: auto;
+  margin: 0 12px 0 32px;
+}
+
+#level {
+  min-width: 2ch;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.level-body, .medicine-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.level-buttons {
+  display: flex;
+  gap: 4px;
+  margin-right: 6px;
+}
+
+.level-buttons button {
+  width: 60px;
+  height: 40px;
+  padding: 0;
+  font-size: 18px;
+  color: var(--color-text);
+  background: var(--color-button);
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation; /* 続けて押した時に画面が拡大されるのを防ぐ */
+}
+
+.level-buttons button:hover { background: var(--color-button-hover); }
+.level-buttons button:active { border-color: var(--color-accent); }
+
+/* 減らすボタンと増やすボタンの間を少し空ける */
+.level-buttons button[data-change="1"] { margin-left: 12px; }
+
+/* チェック付きチップ（クラスチェンジ・秘薬） */
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 17px;
+  white-space: nowrap;
+  background: var(--color-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.chip:hover { border-color: var(--color-text-sub); }
+.chip:has(input:checked) { border-color: var(--color-accent); }
+.chip:has(input:disabled) {
+  border-color: var(--color-input-border);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chip input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+/* 秘薬は 体力2個 / その他4個 の2行 */
+.medicine-row { align-items: flex-start; }
+.medicine-row .field-label { line-height: 40px; }
+
+.medicine-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.medicine-line .chip { width: 160px; }
+
+/* ===== 結果パネル ===== */
+table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 860px;
+  max-width: 100%;
+}
+
+th {
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+
+thead th { height: 36px; text-align: right; }
+thead th:first-child { width: 110px; }
+
+tbody th { font-size: 20px; text-align: left; }
+
+tbody td {
+  height: 72px;
+  padding: 0;
+  font-size: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+thead tr, tbody tr:not(:last-child) { border-bottom: 1px solid var(--color-panel-border); }
+
+.row-max td { color: var(--color-value-max); }
+.row-expected td { color: var(--color-value-expected); }
+.row-min td { color: var(--color-value-min); }
+
+/* ===== 狭い画面（スマートフォンなど） ===== */
+@media (max-width: 860px) {
+  body { padding: 10px; }
+  h1 { font-size: 20px; }
+  .panel { padding: 12px; }
+  .settings { flex-direction: column; align-items: stretch; }
+  .character-icon { width: 96px; height: 96px; }
+  .settings-row { flex-wrap: wrap; }
+  .field-label { width: 100%; font-size: 15px; }
+  .medicine-row .field-label { line-height: 1.6; }
+  .dropdown { flex: 1; }
+  .level-caption { width: auto; margin-left: 16px; }
+  .level-buttons { width: 100%; margin-right: 0; }
+  .level-buttons button { flex: 1; width: auto; min-width: 0; }
+  .level-body, .medicine-body { width: 100%; }
+  .medicine-line .chip { flex: 1 1 140px; width: auto; }
+  thead th:first-child { width: 60px; }
+  th { font-size: 15px; }
+  tbody th { font-size: 16px; }
+  tbody td { height: 56px; font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>ベルウィックサーガ 成長シミュレータ</h1>
+  <span class="version">v2.0.0</span>
+</header>
+
+<main>
+  <section class="panel settings" aria-label="設定">
+    <img class="character-icon" alt="キャラアイコン（著作権に配慮したダミー画像）" src="data:image/png;base64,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">
+    <div class="settings-body">
+      <div class="settings-row">
+        <span class="field-label" id="character-label">ユニット</span>
+        <div class="dropdown">
+          <button type="button" id="character" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="character-list" aria-labelledby="character-label character"><span></span></button>
+          <ul id="character-list" role="listbox" aria-labelledby="character-label" hidden></ul>
+        </div>
+        <span class="field-label level-caption">レベル</span>
+        <output id="level"></output>
+      </div>
+      <div class="settings-row">
+        <span class="field-label">レベル変更</span>
+        <div class="level-body">
+          <!-- data-change は変化量。最小・最大は、範囲内に丸められるので大きい値にしている -->
+          <div class="level-buttons">
+            <button type="button" data-change="-999">最小</button>
+            <button type="button" data-change="-5">-5</button>
+            <button type="button" data-change="-1">-1</button>
+            <button type="button" data-change="1">+1</button>
+            <button type="button" data-change="5">+5</button>
+            <button type="button" data-change="999">最大</button>
+          </div>
+          <label class="chip"><input type="checkbox" data-flag="classChange" autocomplete="off">クラスチェンジ</label>
+        </div>
+      </div>
+      <div class="settings-row medicine-row">
+        <span class="field-label">秘薬</span>
+        <div class="medicine-body">
+          <div class="medicine-line">
+            <label class="chip"><input type="checkbox" data-flag="hpMedicine" autocomplete="off">体力の秘薬1</label>
+            <label class="chip"><input type="checkbox" data-flag="hp2Medicine" autocomplete="off">体力の秘薬2</label>
+          </div>
+          <div class="medicine-line">
+            <label class="chip"><input type="checkbox" data-flag="atkMedicine" autocomplete="off">筋力の秘薬</label>
+            <label class="chip"><input type="checkbox" data-flag="defMedicine" autocomplete="off">防御の秘薬</label>
+            <label class="chip"><input type="checkbox" data-flag="spdMedicine" autocomplete="off">俊敏の秘薬</label>
+            <label class="chip"><input type="checkbox" data-flag="mgcMedicine" autocomplete="off">精神の秘薬</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="計算結果">
+    <table>
+      <thead>
+        <tr><th></th><th scope="col">HP</th><th scope="col">筋力</th><th scope="col">防御</th><th scope="col">俊敏</th><th scope="col">精神</th></tr>
+      </thead>
+      <tbody>
+        <tr class="row-max" data-result="max"><th scope="row">最大値</th><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="row-expected" data-result="expected"><th scope="row">期待値</th><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="row-min" data-result="min"><th scope="row">最低値</th><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>非公式のファンツールです。計算結果の正確さは保証しません。</p>
+</footer>
+
+<!-- キャラのデータ。ステータスの並びは、どれも [HP, 筋力, 防御, 俊敏, 精神] -->
+<script id="data">
+const CHARACTERS = [
+  { name: "リース", initLevel: 1, maxLevel: 30, init: [26, 5, 5, 6, 0], max: [49, 20, 16, 20, 1], growth: [40, 30, 18, 30, 0], correction: [3, 3, 2, 2, 0], canClassChange: true, classChange: [3, 2, 2, 2, 0] },
+  { name: "ウォード", initLevel: 22, maxLevel: 30, init: [38, 11, 10, 9, 0], max: [46, 15, 13, 13, 1], growth: [20, 15, 12, 15, 0], correction: [1, 1, 1, 1, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "リネット", initLevel: 17, maxLevel: 30, init: [26, 5, 4, 9, 9], max: [45, 20, 19, 24, 18], growth: [30, 20, 10, 40, 20], correction: [99, 99, 99, 99, 99], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "エルバート", initLevel: 4, maxLevel: 30, init: [33, 8, 7, 9, 0], max: [51, 21, 15, 20, 1], growth: [30, 30, 15, 20, 0], correction: [3, 3, 2, 2, 0], canClassChange: true, classChange: [2, 1, 1, 2, 0] },
+  { name: "クリス", initLevel: 1, maxLevel: 30, init: [25, 3, 4, 8, 0], max: [40, 14, 12, 24, 2], growth: [20, 20, 9, 40, 0], correction: [3, 3, 2, 2, 0], canClassChange: true, classChange: [1, 1, 1, 1, 1] },
+  { name: "アデル", initLevel: 1, maxLevel: 30, init: [29, 4, 3, 8, 0], max: [48, 18, 13, 18, 1], growth: [30, 30, 15, 20, 0], correction: [3, 3, 2, 2, 0], canClassChange: true, classChange: [2, 1, 2, 1, 0] },
+  { name: "レオン", initLevel: 1, maxLevel: 30, init: [28, 6, 4, 7, 0], max: [50, 17, 13, 20, 1], growth: [40, 20, 12, 30, 0], correction: [3, 3, 2, 2, 0], canClassChange: true, classChange: [2, 1, 2, 1, 0] },
+  { name: "シロック", initLevel: 3, maxLevel: 30, init: [27, 4, 2, 10, 0], max: [44, 15, 9, 24, 1], growth: [30, 25, 12, 30, 0], correction: [1, 1, 1, 1, 0], canClassChange: true, classChange: [2, 2, 1, 3, 0] },
+  { name: "イゼルナ", initLevel: 1, maxLevel: 30, init: [21, 0, 0, 1, 5], max: [33, 2, 2, 9, 15], growth: [10, 0, 0, 10, 15], correction: [3, 0, 0, 2, 3], canClassChange: true, classChange: [1, 0, 0, 2, 2] },
+  { name: "セネ", initLevel: 1, maxLevel: 30, init: [20, 1, 0, 12, 0], max: [29, 6, 4, 21, 1], growth: [10, 5, 3, 20, 0], correction: [1, 1, 1, 1, 0], canClassChange: true, classChange: [0, 1, 1, 1, 0] },
+  { name: "アイギナ", initLevel: 1, maxLevel: 30, init: [21, 0, 0, 4, 3], max: [34, 2, 2, 16, 11], growth: [20, 0, 0, 25, 15], correction: [1, 0, 0, 1, 1], canClassChange: true, classChange: [1, 0, 0, 2, 2] },
+  { name: "ダウド", initLevel: 6, maxLevel: 30, init: [36, 11, 9, 8, 0], max: [69, 25, 22, 22, 1], growth: [40, 30, 18, 10, 0], correction: [99, 99, 99, 99, 0], canClassChange: true, classChange: [3, 3, 1, 2, 0] },
+  { name: "マーセル", initLevel: 5, maxLevel: 30, init: [31, 7, 9, 7, 0], max: [45, 15, 15, 17, 1], growth: [30, 20, 12, 30, 0], correction: [1, 1, 1, 1, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "エニード", initLevel: 1, maxLevel: 30, init: [22, 4, 3, 9, 2], max: [33, 9, 6, 18, 11], growth: [15, 10, 3, 20, 20], correction: [1, 1, 1, 1, 1], canClassChange: true, classChange: [0, 0, 0, 1, 2] },
+  { name: "バロウズ", initLevel: 4, maxLevel: 30, init: [27, 3, 2, 2, 0], max: [41, 10, 4, 8, 1], growth: [20, 10, 0, 10, 0], correction: [3, 3, 0, 2, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "アルヴィナ", initLevel: 12, maxLevel: 30, init: [31, 9, 9, 13, 3], max: [43, 19, 15, 24, 7], growth: [20, 30, 15, 40, 3], correction: [3, 3, 2, 2, 3], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "サフィア", initLevel: 1, maxLevel: 30, init: [20, 0, 0, 3, 5], max: [30, 2, 2, 12, 16], growth: [10, 0, 0, 20, 20], correction: [1, 0, 0, 1, 1], canClassChange: true, classChange: [1, 0, 0, 1, 4] },
+  { name: "パラミティース", initLevel: 16, maxLevel: 30, init: [32, 8, 9, 17, 8], max: [45, 15, 14, 25, 12], growth: [30, 20, 9, 30, 6], correction: [3, 3, 2, 2, 3], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "ラレンティア", initLevel: 5, maxLevel: 30, init: [26, 6, 5, 9, 1], max: [43, 17, 12, 18, 2], growth: [35, 25, 15, 20, 0], correction: [3, 3, 2, 2, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "ディアン", initLevel: 4, maxLevel: 30, init: [35, 10, 3, 11, 0], max: [50, 21, 9, 22, 1], growth: [30, 25, 9, 30, 0], correction: [1, 1, 1, 1, 0], canClassChange: true, classChange: [1, 2, 1, 1, 0] },
+  { name: "ウォロー", initLevel: 13, maxLevel: 30, init: [29, 9, 4, 16, 0], max: [41, 15, 7, 23, 1], growth: [30, 20, 3, 25, 0], correction: [1, 1, 1, 1, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "アグザル", initLevel: 5, maxLevel: 30, init: [34, 11, 4, 7, 0], max: [53, 23, 6, 21, 1], growth: [40, 40, 0, 40, 0], correction: [3, 3, 2, 0, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "シルウィス", initLevel: 3, maxLevel: 30, init: [26, 7, 2, 12, 0], max: [43, 18, 7, 22, 1], growth: [30, 25, 6, 25, 0], correction: [3, 3, 2, 2, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "ルヴィ", initLevel: 1, maxLevel: 30, init: [24, 4, 5, 7, 1], max: [42, 15, 14, 23, 5], growth: [20, 15, 12, 40, 3], correction: [3, 3, 2, 2, 3], canClassChange: true, classChange: [4, 2, 2, 1, 0] },
+  { name: "アーサー", initLevel: 2, maxLevel: 30, init: [30, 5, 7, 9, 0], max: [48, 22, 16, 18, 1], growth: [35, 40, 15, 20, 0], correction: [1, 1, 1, 1, 0], canClassChange: true, classChange: [2, 3, 2, 1, 0] },
+  { name: "クレイマー", initLevel: 3, maxLevel: 30, init: [30, 8, 2, 11, 0], max: [51, 23, 10, 21, 1], growth: [40, 30, 12, 20, 0], correction: [3, 3, 2, 2, 0], canClassChange: true, classChange: [2, 2, 1, 1, 0] },
+  { name: "フェイ", initLevel: 1, maxLevel: 30, init: [22, 4, 1, 14, 1], max: [40, 17, 8, 30, 5], growth: [25, 25, 9, 35, 3], correction: [3, 3, 2, 2, 3], canClassChange: true, classChange: [2, 1, 1, 3, 0] },
+  { name: "デリック", initLevel: 3, maxLevel: 30, init: [30, 6, 12, 4, 0], max: [47, 16, 14, 13, 1], growth: [30, 20, 0, 20, 0], correction: [3, 3, 0, 2, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "ファラミア", initLevel: 10, maxLevel: 30, init: [31, 9, 2, 15, 0], max: [45, 19, 7, 25, 1], growth: [25, 25, 6, 30, 0], correction: [3, 3, 2, 2, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "クリフォード", initLevel: 20, maxLevel: 30, init: [36, 13, 11, 12, 0], max: [45, 18, 15, 17, 1], growth: [20, 20, 10, 10, 0], correction: [1, 1, 1, 1, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "イストバル", initLevel: 2, maxLevel: 30, init: [24, 5, 2, 11, 0], max: [44, 18, 9, 25, 1], growth: [35, 25, 9, 25, 0], correction: [3, 3, 2, 2, 0], canClassChange: true, classChange: [2, 1, 1, 3, 0] },
+  { name: "オルウェン", initLevel: 12, maxLevel: 30, init: [23, 0, 0, 5, 9], max: [35, 0, 0, 11, 12], growth: [30, 0, 0, 20, 9], correction: [1, 0, 0, 1, 1], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "シェルパ", initLevel: 14, maxLevel: 30, init: [36, 13, 6, 13, 0], max: [49, 20, 9, 20, 1], growth: [40, 25, 3, 25, 0], correction: [1, 1, 1, 1, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "セディ", initLevel: 2, maxLevel: 30, init: [20, 2, 0, 15, 0], max: [31, 7, 3, 25, 1], growth: [15, 10, 3, 25, 0], correction: [1, 1, 1, 1, 0], canClassChange: false, classChange: [0, 0, 0, 0, 0] },
+  { name: "ペルスヴェル", initLevel: 4, maxLevel: 30, init: [22, 0, 0, 4, 6], max: [39, 2, 4, 15, 15], growth: [25, 0, 3, 25, 12], correction: [3, 0, 2, 2, 3], canClassChange: true, classChange: [2, 0, 0, 1, 2] },
+];
+</script>
+
+<!-- 計算（画面には触らない） -->
+<script id="calc">
+// ステータスの補正がこの値以下のキャラだけ、最大値に補正の上限がある
+const MAX_CORRECTION = 3;
+// 秘薬1つで上がる値
+const MEDICINE = { hp: 3, atk: 2, def: 2, spd: 2, mgc: 1 };
+
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+function changeLevel(character, level, change) {
+  return clamp(level + change, character.initLevel, character.maxLevel);
+}
+
+// 秘薬で上がる値（HP の秘薬だけ2つある）
+function medicineBonus(flags) {
+  return [
+    (flags.hpMedicine ? MEDICINE.hp : 0) + (flags.hp2Medicine ? MEDICINE.hp : 0),
+    flags.atkMedicine ? MEDICINE.atk : 0,
+    flags.defMedicine ? MEDICINE.def : 0,
+    flags.spdMedicine ? MEDICINE.spd : 0,
+    flags.mgcMedicine ? MEDICINE.mgc : 0,
+  ];
+}
+
+// 最大値・期待値・最低値を求める
+function calculateStatus(character, level, flags) {
+  const levelUps = level - character.initLevel;
+  const medicine = medicineBonus(flags);
+  const result = { max: [], expected: [], min: [] };
+
+  character.init.forEach((init, i) => {
+    const limit = character.max[i];
+    const correction = character.correction[i];
+
+    // レベルアップだけの期待値（小数は切り捨て）
+    const base = clamp(init + Math.trunc(character.growth[i] * levelUps / 100), init, limit);
+    const grown = base - init;
+
+    // 補正の上限が無いキャラの最大値は、レベルアップのたびに毎回上がった時の値
+    const up = correction <= MAX_CORRECTION ? Math.min(correction, levelUps) : levelUps - grown;
+    const down = Math.min(correction, grown);
+
+    const bonus = (flags.classChange ? character.classChange[i] : 0) + medicine[i];
+    result.max.push(clamp(base + up + bonus, init, limit));
+    result.expected.push(clamp(base + bonus, init, limit));
+    result.min.push(clamp(base - down + bonus, init, limit));
+  });
+  return result;
+}
+</script>
+
+<!-- プルダウン（ほかのツールの html にも同じものがある。直す時は全部を合わせる。違っていたら Tests の確認で分かる） -->
+<script id="dropdown">
+// 画面の下が狭い時でも残す、一覧の高さ（px）。高さの上限は CSS で決める
+const LIST_MIN_HEIGHT = 160;
+const LIST_MARGIN = 12;
+
+// button（中に span が1つ）を押すと list が開くプルダウンを作る。
+// 項目は { text, color }（color は無くてもよい）。ユーザーが選ぶと onSelect(番号) を呼ぶ
+function createDropdown(button, list, onSelect) {
+  let items = [];
+  let options = [];
+  let selected = 0;
+  let active = 0;
+
+  // 項目を入れ替える（onSelect は呼ばない）
+  function setItems(newItems, index) {
+    items = newItems;
+    show(index);
+  }
+
+  function setEnabled(enabled) {
+    button.disabled = !enabled;
+  }
+
+  function show(index) {
+    selected = index;
+    button.firstElementChild.textContent = items[index].text;
+    button.style.color = items[index].color ?? "";
+  }
+
+  function select(index) {
+    if (index === selected) return;
+    show(index);
+    onSelect(index);
+  }
+
+  function createOption(item, index) {
+    const option = document.createElement("li");
+    option.id = `${list.id}-${index}`;
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", index === selected);
+    option.textContent = item.text;
+    option.style.color = item.color ?? "";
+    option.addEventListener("pointermove", () => setActive(index));
+    option.addEventListener("click", () => { close(); select(index); });
+    return option;
+  }
+
+  function setActive(index) {
+    options[active]?.classList.remove("active");
+    active = index;
+    options[active].classList.add("active");
+    button.setAttribute("aria-activedescendant", options[active].id);
+  }
+
+  function open() {
+    options = items.map(createOption);
+    list.replaceChildren(...options);
+    list.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    setActive(selected);
+
+    // ボタンの下に出す。下が狭くて上の方が広い時は、上に出す
+    const rect = button.getBoundingClientRect();
+    const below = innerHeight - rect.bottom - LIST_MARGIN;
+    const above = rect.top - LIST_MARGIN;
+    const opensAbove = below < LIST_MIN_HEIGHT && above > below;
+    list.classList.toggle("above", opensAbove);
+    list.style.setProperty("--space", `${Math.max(LIST_MIN_HEIGHT, opensAbove ? above : below)}px`);
+
+    // 選んでいる項目を一番上にする（下の方の項目は、一覧の終わりで止まる）
+    list.scrollTop = options[selected].offsetTop;
+  }
+
+  function hide() {
+    list.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    button.removeAttribute("aria-activedescendant");
+  }
+
+  function close() {
+    hide();
+    button.focus();
+  }
+
+  // キーで動かす。閉じている時の上下は、開かずに選び直す
+  function move(index) {
+    const next = Math.max(0, Math.min(items.length - 1, index));
+    if (list.hidden) {
+      select(next);
+    } else {
+      setActive(next);
+      options[next].scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  button.addEventListener("click", () => (list.hidden ? open() : close()));
+  button.addEventListener("keydown", event => {
+    const current = list.hidden ? selected : active;
+    const actions = {
+      ArrowUp: () => move(current - 1),
+      ArrowDown: () => move(current + 1),
+      Home: () => move(0),
+      End: () => move(items.length - 1),
+    };
+    if (!list.hidden) {
+      actions.Enter = actions[" "] = () => { close(); select(active); };
+      actions.Escape = close;
+    }
+    if (actions[event.key]) {
+      event.preventDefault();
+      actions[event.key]();
+    } else if (event.key === "Tab" && !list.hidden) {
+      close();
+    }
+  });
+  // 外側を押したら閉じる
+  document.addEventListener("pointerdown", event => {
+    if (!list.hidden && !button.contains(event.target) && !list.contains(event.target)) hide();
+  });
+
+  return { setItems, setEnabled };
+}
+</script>
+
+<!-- 画面 -->
+<script>
+const levelOutput = document.getElementById("level");
+const flagInputs = [...document.querySelectorAll("input[data-flag]")];
+const classChangeInput = flagInputs.find(input => input.dataset.flag === "classChange");
+
+let character;
+let level;
+
+function update() {
+  const flags = Object.fromEntries(flagInputs.map(input => [input.dataset.flag, input.checked]));
+  const result = calculateStatus(character, level, flags);
+
+  levelOutput.textContent = level;
+  for (const row of document.querySelectorAll("tr[data-result]")) {
+    const values = result[row.dataset.result];
+    row.querySelectorAll("td").forEach((cell, i) => {
+      cell.textContent = String(values[i]).padStart(2, "0");
+    });
+  }
+}
+
+// キャラを変えたら、レベルとチェックは最初の状態に戻す
+function selectCharacter(index) {
+  character = CHARACTERS[index];
+  level = character.initLevel;
+  for (const input of flagInputs) input.checked = false;
+  classChangeInput.disabled = !character.canClassChange;
+  update();
+}
+
+for (const button of document.querySelectorAll("button[data-change]")) {
+  button.addEventListener("click", () => {
+    level = changeLevel(character, level, Number(button.dataset.change));
+    update();
+  });
+}
+for (const input of flagInputs) input.addEventListener("change", update);
+
+createDropdown(
+  document.getElementById("character"),
+  document.getElementById("character-list"),
+  selectCharacter,
+).setItems(CHARACTERS.map(c => ({ text: c.name })), 0);
+selectCharacter(0);
+</script>
+</body>
+</html>

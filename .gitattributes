@@ -1,0 +1,11 @@
+# 改行コードを Git に自動判定させる
+* text=auto
+
+# スクリプト（実行環境に合わせて改行コードを固定する）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh  text eol=lf
+
+# バイナリファイル
+*.png binary
+*.ttf binary
